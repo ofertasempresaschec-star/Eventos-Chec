@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chec — Portafolio de Servicios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #1D9E75;
+    --green-dark: #0F6E56;
+    --green-light: #E1F5EE;
+    --blue: #378ADD;
+    --amber: #BA7517;
+    --pink: #993556;
+    --text: #1a1a1a;
+    --text-muted: #6b7280;
+    --border: #e5e7eb;
+    --bg: #f9fafb;
+    --white: #ffffff;
+    --radius: 10px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .container { max-width: 660px; margin: 0 auto; }
+
+  /* Header */
+  .header {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 2.5rem 2rem 2rem;
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--green), var(--blue), var(--amber));
+  }
+  .logo { display: flex; align-items: center; gap: 10px; margin-bottom: 1.25rem; }
+  .logo-mark {
+    width: 38px; height: 38px; border-radius: 8px;
+    background: var(--green); display: flex; align-items: center;
+    justify-content: center; color: white; font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+  }
+  .logo-name { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--text); }
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px; font-weight: 400; color: var(--text);
+    line-height: 1.25; margin-bottom: 8px;
+  }
+  .header p { font-size: 14px; color: var(--text-muted); font-weight: 300; line-height: 1.6; }
+
+  /* Cards */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 1.75rem 1.75rem 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .card-title {
+    font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 1.25rem;
+    padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  }
+
+  /* Fields */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .field { display: flex; flex-direction: column; margin-bottom: 14px; }
+  .field:last-child { margin-bottom: 0; }
+  .field label { font-size: 12px; color: var(--text-muted); margin-bottom: 5px; font-weight: 400; }
+  .field input, .field select, .field textarea {
+    padding: 10px 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    background: #fafafa;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+    width: 100%;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--green);
+    background: var(--white);
+  }
+  .field textarea { resize: vertical; min-height: 80px; }
+  .req { color: var(--green); }
+
+  /* Service categories */
+  .cat-header {
+    display: flex; align-items: center; gap: 9px;
+    margin: 1.5rem 0 0.75rem;
+    font-size: 13px; font-weight: 500; color: var(--text);
+  }
+  .cat-header:first-of-type { margin-top: 0; }
+  .cat-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .tile {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 13px 11px;
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+    background: var(--white);
+    user-select: none;
+  }
+  .tile:hover { border-color: var(--green); background: #f7fffe; }
+  .tile.sel { border: 1.5px solid var(--green); background: var(--green-light); }
+  .tile-icon { font-size: 20px; margin-bottom: 7px; display: block; }
+  .tile-name { font-size: 12px; font-weight: 500; color: var(--text); line-height: 1.35; display: block; }
+  .tile-chk {
+    position: absolute; top: 8px; right: 8px;
+    width: 17px; height: 17px; border-radius: 50%;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px; color: transparent;
+    background: var(--white);
+    transition: all 0.15s;
+  }
+  .tile.sel .tile-chk { background: var(--green); border-color: var(--green); color: white; }
+
+  /* Counter */
+  .counter-bar {
+    background: var(--green-light);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--green-dark);
+    font-weight: 500;
+    margin-top: 1.25rem;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: opacity 0.2s;
+  }
+  .counter-bar.hidden { opacity: 0; }
+
+  /* Submit */
+  .submit-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 1.5rem 1.75rem;
+  }
+  .btn-submit {
+    width: 100%;
+    padding: 14px;
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    letter-spacing: 0.2px;
+  }
+  .btn-submit:hover { background: var(--green-dark); }
+  .btn-submit:active { transform: scale(0.99); }
+  .btn-submit:disabled { background: #9ca3af; cursor: not-allowed; }
+  .privacy {
+    font-size: 11px; color: var(--text-muted); text-align: center;
+    margin-top: 10px; font-weight: 300; line-height: 1.5;
+  }
+
+  /* Loading */
+  .loading-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(255,255,255,0.85);
+    align-items: center; justify-content: center;
+    flex-direction: column; gap: 12px;
+    z-index: 100;
+  }
+  .loading-overlay.show { display: flex; }
+  .spinner {
+    width: 38px; height: 38px;
+    border: 3px solid var(--border);
+    border-top-color: var(--green);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Success */
+  .success-view {
+    display: none;
+    background: var(--white);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+  .success-view.show { display: block; }
+  .success-icon { font-size: 52px; margin-bottom: 1.25rem; }
+  .success-view h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px; font-weight: 400;
+    color: var(--text); margin-bottom: 10px;
+  }
+  .success-view p { font-size: 14px; color: var(--text-muted); line-height: 1.6; max-width: 380px; margin: 0 auto; }
+
+  /* Error */
+  .error-msg { font-size: 12px; color: #dc2626; margin-top: 6px; display: none; }
+  .field.error input, .field.error select { border-color: #dc2626; }
+
+  @media(max-width: 520px) {
+    .two-col { grid-template-columns: 1fr; }
+    .tiles { grid-template-columns: 1fr 1fr; }
+    .header { padding: 1.75rem 1.25rem; }
+    .card { padding: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="loading-overlay" id="loading">
+  <div class="spinner"></div>
+  <p style="font-size:14px;color:#6b7280;">Enviando tu información...</p>
+</div>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <div class="logo-mark">C</div>
+      <span class="logo-name">Chec</span>
+    </div>
+    <h1>¿En qué podemos ayudarte?</h1>
+    <p>Cuéntanos qué servicios te interesan y un asesor especializado se pondrá en contacto contigo. Sin compromisos.</p>
+  </div>
+
+  <div id="form-view">
+
+    <!-- Datos personales -->
+    <div class="card">
+      <div class="card-title">Tus datos de contacto</div>
+      <div class="two-col">
+        <div class="field" id="f-nombre-wrap">
+          <label>Nombre completo <span class="req">*</span></label>
+          <input type="text" id="f-nombre" placeholder="Tu nombre completo" autocomplete="name">
+          <span class="error-msg" id="err-nombre">Por favor ingresa tu nombre.</span>
+        </div>
+        <div class="field" id="f-email-wrap">
+          <label>Correo electrónico <span class="req">*</span></label>
+          <input type="email" id="f-email" placeholder="tu@correo.com" autocomplete="email">
+          <span class="error-msg" id="err-email">Ingresa un correo válido.</span>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="field">
+          <label>Teléfono / WhatsApp</label>
+          <input type="tel" id="f-tel" placeholder="+57 300 000 0000" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label>Empresa u organización</label>
+          <input type="text" id="f-empresa" placeholder="Nombre de tu empresa">
+        </div>
+      </div>
+      <div class="field">
+        <label>Tipo de cliente</label>
+        <select id="f-tipo">
+          <option value="">Selecciona...</option>
+          <option>Persona natural</option>
+          <option>Empresa / PYME</option>
+          <option>Gran empresa</option>
+          <option>Entidad pública</option>
+          <option>Constructor / Desarrollador</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Servicios -->
+    <div class="card">
+      <div class="card-title">Servicios de tu interés — selecciona uno o varios</div>
+
+      <div class="cat-header">
+        <span class="cat-dot" style="background:#1D9E75"></span>
+        Energías & Movilidad
+      </div>
+      <div class="tiles">
+        <div class="tile" onclick="tog(this,'Energía solar')"><div class="tile-chk">✓</div><span class="tile-icon">☀️</span><span class="tile-name">Energía solar</span></div>
+        <div class="tile" onclick="tog(this,'Movilidad eléctrica')"><div class="tile-chk">✓</div><span class="tile-icon">🔋</span><span class="tile-name">Movilidad eléctrica</span></div>
+        <div class="tile" onclick="tog(this,'Eficiencia energética')"><div class="tile-chk">✓</div><span class="tile-icon">⚡</span><span class="tile-name">Eficiencia energética</span></div>
+      </div>
+
+      <div class="cat-header">
+        <span class="cat-dot" style="background:#378ADD"></span>
+        Servicios Técnicos Especializados
+      </div>
+      <div class="tiles">
+        <div class="tile" onclick="tog(this,'Servicios técnicos especializados')"><div class="tile-chk">✓</div><span class="tile-icon">🔌</span><span class="tile-name">Servicios técnicos especializados</span></div>
+        <div class="tile" onclick="tog(this,'Pruebas dieléctricas')"><div class="tile-chk">✓</div><span class="tile-icon">🧪</span><span class="tile-name">Pruebas dieléctricas</span></div>
+        <div class="tile" onclick="tog(this,'Análisis de aceites dieléctricos')"><div class="tile-chk">✓</div><span class="tile-icon">🛢️</span><span class="tile-name">Análisis de aceites dieléctricos</span></div>
+        <div class="tile" onclick="tog(this,'Programación y calibración de medidores')"><div class="tile-chk">✓</div><span class="tile-icon">📊</span><span class="tile-name">Programación y calibración de medidores</span></div>
+      </div>
+
+      <div class="cat-header">
+        <span class="cat-dot" style="background:#BA7517"></span>
+        Medida & Conexión
+      </div>
+      <div class="tiles">
+        <div class="tile" onclick="tog(this,'Servicios asociados a la medida')"><div class="tile-chk">✓</div><span class="tile-icon">📏</span><span class="tile-name">Servicios asociados a la medida</span></div>
+        <div class="tile" onclick="tog(this,'Servicios de conexión del servicio')"><div class="tile-chk">✓</div><span class="tile-icon">🔗</span><span class="tile-name">Servicios de conexión del servicio</span></div>
+      </div>
+
+      <div class="cat-header">
+        <span class="cat-dot" style="background:#993556"></span>
+        Financiación & Bienestar
+      </div>
+      <div class="tiles">
+        <div class="tile" onclick="tog(this,'Financiación en la factura')"><div class="tile-chk">✓</div><span class="tile-icon">💳</span><span class="tile-name">Financiación en la factura</span></div>
+        <div class="tile" onclick="tog(this,'Seguros')"><div class="tile-chk">✓</div><span class="tile-icon">🛡️</span><span class="tile-name">Seguros</span></div>
+        <div class="tile" onclick="tog(this,'Servicios exequiales')"><div class="tile-chk">✓</div><span class="tile-icon">🕊️</span><span class="tile-name">Servicios exequiales</span></div>
+      </div>
+
+      <div class="counter-bar hidden" id="counter">
+        ✅ <span id="counter-text"></span>
+      </div>
+    </div>
+
+    <!-- Mensaje adicional -->
+    <div class="card">
+      <div class="card-title">Información adicional (opcional)</div>
+      <div class="field">
+        <label>¿Cuál es tu necesidad o consulta?</label>
+        <textarea id="f-mensaje" placeholder="Cuéntanos brevemente qué necesitas o cualquier pregunta que tengas..."></textarea>
+      </div>
+    </div>
+
+    <!-- Enviar -->
+    <div class="submit-card">
+      <button class="btn-submit" id="btn-send" onclick="enviar()">
+        Quiero que me contacten →
+      </button>
+      <p class="privacy">
+        Tus datos son confidenciales y serán usados únicamente para contactarte.<br>
+        No compartimos tu información con terceros. · Chec © 2025
+      </p>
+    </div>
+
+  </div><!-- /form-view -->
+
+  <!-- Success -->
+  <div class="success-view" id="success-view">
+    <div class="success-icon">✅</div>
+    <h2>¡Registro exitoso!</h2>
+    <p>Recibimos tu solicitud. Un asesor especializado de Chec se comunicará contigo en las próximas 24 horas hábiles. ¡Gracias por tu interés!</p>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+  // ─── CONFIGURA AQUÍ tu URL de Power Automate ────────────────────────────
+  const SCRIPT_URL = 'PEGA_AQUÍ_TU_URL_DE_POWER_AUTOMATE';
+  // ────────────────────────────────────────────────────────────────────────
+
+  let servicios = [];
+
+  function tog(el, nombre) {
+    const idx = servicios.indexOf(nombre);
+    if (idx > -1) {
+      servicios.splice(idx, 1);
+      el.classList.remove('sel');
+    } else {
+      servicios.push(nombre);
+      el.classList.add('sel');
+    }
+    const bar = document.getElementById('counter');
+    const txt = document.getElementById('counter-text');
+    if (servicios.length > 0) {
+      txt.textContent = servicios.length + (servicios.length === 1 ? ' servicio seleccionado: ' : ' servicios seleccionados: ') + servicios.join(', ');
+      bar.classList.remove('hidden');
+    } else {
+      bar.classList.add('hidden');
+    }
+  }
+
+  function validar() {
+    let ok = true;
+    const nombre = document.getElementById('f-nombre').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const emailReg = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    document.getElementById('f-nombre-wrap').classList.remove('error');
+    document.getElementById('f-email-wrap').classList.remove('error');
+    document.getElementById('err-nombre').style.display = 'none';
+    document.getElementById('err-email').style.display = 'none';
+
+    if (!nombre) {
+      document.getElementById('f-nombre-wrap').classList.add('error');
+      document.getElementById('err-nombre').style.display = 'block';
+      ok = false;
+    }
+    if (!email || !emailReg.test(email)) {
+      document.getElementById('f-email-wrap').classList.add('error');
+      document.getElementById('err-email').style.display = 'block';
+      ok = false;
+    }
+    return ok;
+  }
+
+  async function enviar() {
+    if (!validar()) return;
+
+    const datos = {
+      timestamp: new Date().toLocaleString('es-CO', { timeZone: 'America/Bogota' }),
+      nombre: document.getElementById('f-nombre').value.trim(),
+      email: document.getElementById('f-email').value.trim(),
+      telefono: document.getElementById('f-tel').value.trim(),
+      empresa: document.getElementById('f-empresa').value.trim(),
+      tipo_cliente: document.getElementById('f-tipo').value,
+      servicios: servicios.join(', ') || 'Ninguno seleccionado',
+      mensaje: document.getElementById('f-mensaje').value.trim()
+    };
+
+    document.getElementById('loading').classList.add('show');
+    document.getElementById('btn-send').disabled = true;
+
+    try {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(datos)
+      });
+      document.getElementById('loading').classList.remove('show');
+      document.getElementById('form-view').style.display = 'none';
+      document.getElementById('success-view').classList.add('show');
+    } catch (e) {
+      document.getElementById('loading').classList.remove('show');
+      document.getElementById('btn-send').disabled = false;
+      alert('Hubo un error al enviar. Por favor intenta de nuevo o contáctanos directamente.');
+    }
+  }
+</script>
+</body>
+</html>
